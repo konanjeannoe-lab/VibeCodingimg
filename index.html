@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Galerie Produits</title>
+
+<style>
+/* =========================
+   VARIABLES DE THÈME
+========================= */
+:root {
+    --bg: #f5f7fb;
+    --text: #1f2937;
+    --card-bg: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.08);
+    --button-bg: #111827;
+    --button-text: white;
+}
+
+body.dark {
+    --bg: #0f172a;
+    --text: #f8fafc;
+    --card-bg: #1e293b;
+    --shadow: rgba(255, 255, 255, 0.08);
+    --button-bg: #f8fafc;
+    --button-text: #111827;
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.4s ease, color 0.4s ease;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.toggle-theme {
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    transition: all 0.3s ease;
+}
+
+/* =========================
+   GRID
+========================= */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* =========================
+   CARD
+========================= */
+.product-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s forwards;
+}
+
+/* Delay animation for each card */
+.product-card:nth-child(1) { animation-delay: 0.2s; }
+.product-card:nth-child(2) { animation-delay: 0.4s; }
+.product-card:nth-child(3) { animation-delay: 0.6s; }
+
+/* Hover elevation */
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 30px var(--shadow);
+}
+
+/* =========================
+   IMAGE
+========================= */
+.product-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* Zoom image on hover */
+.product-card:hover img {
+    transform: scale(1.07);
+}
+
+/* =========================
+   CONTENT
+========================= */
+.product-content {
+    padding: 20px;
+}
+
+.product-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.product-description {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.buy-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.buy-btn:hover {
+    transform: scale(1.03);
+}
+
+/* =========================
+   FADE-IN ANIMATION
+========================= */
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Galerie Produits</h1>
+    <button class="toggle-theme" id="themeToggle">🌙 Mode sombre</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products-grid">
+
+    <!-- CARD 1 -->
+    <div class="product-card">
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Chaussures">
+        </div>
+        <div class="product-content">
+            <h2 class="product-title">Sneakers Premium</h2>
+            <p class="product-description">
+                Chaussures modernes et confortables pour le quotidien.
+            </p>
+            <div class="product-price">89€</div>
+            <button class="buy-btn">Acheter</button>
+        </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="product-card">
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" alt="Smartphone">
+        </div>
+        <div class="product-content">
+            <h2 class="product-title">Smartphone X</h2>
+            <p class="product-description">
+                Technologie avancée avec design élégant et rapide.
+            </p>
+            <div class="product-price">699€</div>
+            <button class="buy-btn">Acheter</button>
+        </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card">
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="Casque">
+        </div>
+        <div class="product-content">
+            <h2 class="product-title">Casque Audio Pro</h2>
+            <p class="product-description">
+                Son immersif avec réduction de bruit avancée.
+            </p>
+            <div class="product-price">149€</div>
+            <button class="buy-btn">Acheter</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// =========================
+// TOGGLE THEME
+// =========================
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        themeToggle.textContent = "☀️ Mode clair";
+    } else {
+        themeToggle.textContent = "🌙 Mode sombre";
+    }
+});
+</script>
+
+</body>
+</html>
